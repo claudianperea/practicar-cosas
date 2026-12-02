@@ -72,27 +72,32 @@ const cuenta = {
     generarReporte() {
         console.log("============ Reporte de cuenta de " + this.titular + " ============");
 
-        console.log("Total depositado: " + this.totalDepositado());
-
+        let totalDepositado = 0;
+        let totalTransferido = 0;    
         let totalRetirado = 0;
-        for (const movimiento of this.historial){
-            if (movimiento.tipo === "Retiro"){
-                totalRetirado += movimiento.cantidad;
-            }                                       
-        }
+        for (const movimiento of this.historial) {
+            if (movimiento.tipo === "deposito") {
+                totalDepositado += movimiento.cantidad;
 
-        let totalTransferido = 0;
-        for (const movimiento of this.historial){
-            if (movimiento.tipo === "transferencia"){
+            } else if (movimiento.tipo === "Retiro") {
+                totalRetirado += movimiento.cantidad;
+
+            } else if (movimiento.tipo === "transferencia") {
                 totalTransferido += movimiento.cantidad;
             }
         }
-    
-        console.log("Ya retirado: " + totalRetirado);
-        console.log("Ya transferido: " + totalTransferido);
-        console.log("Total de movimientos: " + this.historial.length);
-        console.log("Saldo actual: " + this.saldo);
+    },
+
+    movimientoMayor() {
+        let movimientoMayor = this.historial[0];
+        for (const movimiento of this.historial) {
+            if(movimiento.cantidad > movimientoMayor.cantidad){
+                movimientoMayor = movimiento;
+            }
+        }
+        return movimientoMayor;
     }
+
 };
 
 
@@ -101,4 +106,4 @@ cuenta.depositar(20000);
 cuenta.retirar(10000);
 cuenta.transferir(15000, "Ana");
 
-cuenta.generarReporte();
+console.log(cuenta.movimientoMayor());
